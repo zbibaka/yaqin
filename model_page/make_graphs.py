@@ -125,7 +125,7 @@ def overfitting():
         w.writeheader()
         w.writerows(out)
     h = 5.2
-    fig, axes = figure("Does it learn, or only learn by heart?", "Training 3, version A, done once more and tested 13 times on the way. The gap between the lines is the overfitting.", h, 1, 2)
+    fig, axes = figure("Does it learn, or only learn by heart?", "Training 3, version A, done once more and tested 13 times on the way. New sentences did not get worse.", h, 1, 2)
     for title, _, c in groups:
         xs = [r for r in out if r["sentences"] == title]
         for ax, k in zip(axes, ("right_percent", "loss"), strict=True):

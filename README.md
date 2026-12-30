@@ -39,7 +39,15 @@ Settings: LoRA (rank 32, alpha 64, all linear layers), learning rate 0.0001 fall
 - **Training 2** made the biggest jump after that, thanks to more varied sentences. The model size never changed.
 - **A, B, C and D** are nearly equal: a few sentences of difference is luck. Their average beats each of them.
 
-<!-- overfitting -->
+### 3. Overfitting: does it learn, or learn by heart?
+![Right answers and loss at 13 moments of one training: rows it trains on reach 100%, new rows by the same writer 98.5%, another writer's sentences 83%](graphs/3_overfitting.png)
+
+- **It does learn its rows by heart:** 400 right of 400 at the end.
+- **That does not hurt new sentences.** With real overfitting the blue line would fall and its loss would climb. Here it went from 78% to 83% during the second reading, then stayed flat.
+- **The big gap is the writer, not the memory.** New rows by the same writer score 98.5%, sentences by another writer 83%. The gap shrinks from 26 points at step 50 to 15 at the end, but never closes.
+
+This was measured afterwards, by doing version A once more with the same settings and testing it on the way. The copy ended at 241 right of 289, the original at 240.
+
 ### 4. The step that failed
 ![GRPO: the reward on practice sentences rises from 0.60 to 0.93, but right answers on new sentences go from 240 to 236 of 289](graphs/4_grpo.png)
 
@@ -74,6 +82,7 @@ This is why Yaqin can ask again instead of guessing. The groups are small, so re
 | **Blend, then calibration** | **1 × H200** | 3 min, then 8 min |
 | GRPO (dropped) | 1 × H200 | 12 min |
 | The `questions/` part | 1 × H100 | 25 min |
+| Version A once more, for the overfitting graph | 1 × H200 | 52 min |
 
 The published model itself took **3.3 hours of H200**, tests included. No training used more than one card.
 **To run it** you need much less: an L4 is enough for the whole phone call with Sirocco, and the compressed file runs in a browser or on a processor. H100 and L4 on Modal, H200 on Hugging Face Jobs.
