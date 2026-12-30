@@ -3,7 +3,7 @@
 A small model that says **what a caller means in Moroccan Darija, and how sure it is**. Made for a bank's phone assistant that calls about a strange
 payment and asks again when it isn't sure, instead of guessing.
 
-**[Try it in your browser](https://huggingface.co/spaces/zbibaka/yaqin)** · [Training data](https://huggingface.co/datasets/zbibaka/yaqin) · [The model](https://huggingface.co/zbibaka/yaqin) · [Website](https://zbibaka.github.io/nesma/) · [Graphs](#the-graphs) · [Machines used](#machines-used)
+**[Try it in your browser](https://huggingface.co/spaces/zbibaka/yaqin)** · [Training data](https://huggingface.co/datasets/zbibaka/yaqin) · [The model](https://huggingface.co/zbibaka/yaqin) · [Website](https://zbibaka--yaqin-web.modal.run/) · [Graphs](#the-graphs) · [Machines used](#machines-used)
 
 It isn't a chatbot. It answers with **one letter** from a list (a reply to the call) or **one small JSON object** (a caller correcting a number).
 Fixed rules in code decide what happens: the model never writes a reply, saves a number or releases a payment.
@@ -117,7 +117,7 @@ Keep the exact wording of the instructions: it was trained on them. All of them 
 | `yaqin_model.py`, `yaqin_listen.py` | what the model reads and may answer, and the checks that make it ask again |
 | `yaqin_train.py`, `yaqin_questions_train.py` | the trainings, on Modal or Hugging Face. The steps are at the top of each file |
 | `get_data_modal.py`, `translate_modal.py`, `machi_modal.py` | make the training data |
-| `yaqin_call.py`, `yaqin_number.py`, `yaqin_web.py`, `index.html` | the scam call, the number challenge and [the website](https://zbibaka.github.io/nesma/) |
+| `yaqin_call.py`, `yaqin_number.py`, `yaqin_web.py`, `index.html` | the scam call, the number challenge and [the website](https://zbibaka--yaqin-web.modal.run/) |
 | `yaqin_voice_test.py`, `yaqin_listen_test.py`, `yaqin_questions_test.py` | the tests |
 | `model_page/` | builds the published model and draws the graphs |
 | `number_fixer.py`, `nesma.py`, `listen_again.py`, `sirocco_modal.py` | shared with [Nesma](https://github.com/zbibaka/nesma), which turns spoken numbers into digits |
