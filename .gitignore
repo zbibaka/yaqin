@@ -1,0 +1,11 @@
+# Never here: sound, transcripts, test sentences, weights, keys.
+__pycache__/
+.venv/
+out/
+raw/
+*.wav
+*.mp3
+*.jsonl
+*.safetensors
+*.gguf
+.env*
